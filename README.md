@@ -27,6 +27,8 @@ Then reload the OpenOnDemand portal and go to **Develop** (the `</>` icon) >
 For your notebooks, pick the "Python (gerlich)" kernel. It has all the lab packages.
 The "Python 3" kernel is just JupyterLab's own Python, without them.
 
+Deleting a file in JupyterLab removes it for good; there's no trash.
+
 GPUs haven't been tested yet, and the image doesn't include GPU packages.
 
 ## Use Claude in Jupyter AI
@@ -149,8 +151,8 @@ Never put API keys or login files into an image.
 Run these on CBE.next, in this folder:
 
 ```bash
-sbatch build.sbatch jupyterlab.def jupyterlab.sif   # only when JupyterLab changes
-sbatch build.sbatch gerlich.def gerlich.sif         # after jupyterlab.sif exists
+sbatch build.sbatch jupyterlab.sif jupyterlab.def   # only when JupyterLab changes
+sbatch build.sbatch gerlich.sif gerlich.def         # after jupyterlab.sif exists
 ```
 
 Keep `jupyterlab.sif` in this folder, because `gerlich.def` builds on it. When
@@ -184,7 +186,7 @@ paper's packages:
 
 1. Copy `paper.def` and `paper.yml` from `paper-template/` into the paper's repo, and
    list the paper's packages with exact versions in `paper.yml`.
-2. Build it, in the paper's repo: `sbatch <this repo>/build.sbatch paper.def <paper>-v1.sif`
+2. Build it, in the paper's repo: `sbatch <this repo>/build.sbatch <paper>-v1.sif paper.def`
 3. Try it in the OpenOnDemand app, and save every notebook with the
    "Python (this image)" kernel selected.
 4. Archive the `.sif` file next to the repo, for example on Zenodo.

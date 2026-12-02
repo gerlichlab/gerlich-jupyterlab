@@ -9,6 +9,12 @@ From: condaforge/miniforge3:26.9.4-2
     /opt/conda/bin/conda clean --all -y
     /opt/conda/bin/conda list -p /opt/jupyter --explicit > /opt/jupyter/lock.txt
 
+    # Delete files for real: the trash for /groups would be /groups/.Trash-<uid>,
+    # which users can't create. The storage snapshots replace the trash.
+    mkdir -p /opt/jupyter/etc/jupyter/jupyter_server_config.d
+    echo '{"FileContentsManager": {"delete_to_trash": false}}' \
+        > /opt/jupyter/etc/jupyter/jupyter_server_config.d/no-trash.json
+
     # Claude Code: the adapter for Jupyter AI (@Claude) and `claude` for terminals
     export PATH=/opt/jupyter/bin:$PATH
     npm install -g --prefix /opt/claude --cache /tmp/npm-cache \
