@@ -14,7 +14,7 @@ dependencies:
   - pyviz_comms=3.*
 
   # 2. Core Data Science, I/O & Parallelization
-  - numpy=1.26.*
+  - numpy=1.26.*  # cooltools 0.7.1 (newest) needs numpy < 2
   - pandas=2.3.*
   - scipy=1.17.*
   - h5py

@@ -18,7 +18,8 @@ Then reload the OpenOnDemand portal and go to **Develop** (the `</>` icon) >
 **My Sandbox Apps (Development)** > **Jupyter (custom image)**. In the form, fill in:
 
 - **Container image:** the newest `gerlich-jupyterlab-<date>.sif` from
-  `/groups/gerlich/labinfo/Methods/singularity_images/`.
+  `/groups/gerlich/labinfo/Methods/singularity_images/`. The
+  [changelog](CHANGELOG.md) lists what's new in each one.
 - **Root directory:** the folder JupyterLab opens in. If you leave it empty, that's
   your home.
 - Partition, cores, memory, and hours, as you'd set them anywhere else. A session can
@@ -159,7 +160,8 @@ Keep `jupyterlab.sif` in this folder, because `gerlich.def` builds on it. When
 `gerlich.sif` is ready, copy it to
 `/groups/gerlich/labinfo/Methods/singularity_images/gerlich-jupyterlab-<date>.sif`,
 with the date written as `YYYY-MM-DD` (add `-2` if you build twice on the same day).
-Give every build a new name, so people can keep using the older versions.
+Give every build a new name, so people can keep using the older versions, and add an
+entry for it to the [changelog](CHANGELOG.md).
 
 Then save the package lists of both images to git:
 
