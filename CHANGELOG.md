@@ -4,6 +4,11 @@ Images are in `/groups/gerlich/labinfo/Methods/singularity_images/`, named
 `gerlich-jupyterlab-<date>.sif`. The exact package versions of the newest image are in
 `jupyterlab-lock.txt` and `gerlich-lock.txt`.
 
+## 2026-12-02-2
+
+- Fixed: the 2026-12-02 image still moved deleted files to the trash, so deleting under
+  `/groups` still failed. Now deleting removes the file for good, as described below.
+
 ## 2026-12-02
 
 - Deleting a file in JupyterLab now removes it for good. Before, deleting files under

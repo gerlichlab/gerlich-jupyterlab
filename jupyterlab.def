@@ -11,9 +11,10 @@ From: condaforge/miniforge3:26.9.4-2
 
     # Delete files for real: the trash for /groups would be /groups/.Trash-<uid>,
     # which users can't create. The storage snapshots replace the trash.
-    mkdir -p /opt/jupyter/etc/jupyter/jupyter_server_config.d
+    # jupyter_config.json, because the OOD app's `jupyter lab --config=...` skips
+    # jupyter_server_config.*, and jupyter_server_config.d/ only enables extensions.
     echo '{"FileContentsManager": {"delete_to_trash": false}}' \
-        > /opt/jupyter/etc/jupyter/jupyter_server_config.d/no-trash.json
+        > /opt/jupyter/etc/jupyter/jupyter_config.json
 
     # Claude Code: the adapter for Jupyter AI (@Claude) and `claude` for terminals
     export PATH=/opt/jupyter/bin:$PATH
