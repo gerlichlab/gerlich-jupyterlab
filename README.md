@@ -21,7 +21,7 @@ Then reload the OpenOnDemand portal and go to **Develop** (the `</>` icon) >
   `/groups/gerlich/labinfo/Methods/singularity_images/`. The
   [changelog](CHANGELOG.md) lists what's new in each one.
 - **Root directory:** the folder JupyterLab opens in. If you leave it empty, that's
-  your home.
+  your home directory (`/users/<your-username>`).
 - Partition, cores, memory, and hours, as you'd set them anywhere else. A session can
   run for up to 12 hours.
 
