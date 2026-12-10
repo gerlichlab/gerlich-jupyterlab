@@ -1,7 +1,7 @@
 # Custom JupyterLab for CBE.next
 
 This is the Gerlich lab's JupyterLab for OpenOnDemand on CBE.next. It comes with
-Jupyter AI and Claude Code, working interactive widgets,
+Jupyter AI and Claude Code, interactive widgets,
 and our shared lab environment.
 
 ## Start JupyterLab
@@ -28,8 +28,6 @@ Then reload the OpenOnDemand portal and go to **Develop** (the `</>` icon) >
 For your notebooks, pick the "Python (gerlich)" kernel. It has all the lab packages.
 The "Python 3" kernel is just JupyterLab's own Python, without them.
 
-Deleting a file in JupyterLab removes it for good; there's no trash.
-
 GPUs haven't been tested yet, and the image doesn't include GPU packages.
 
 ## Use Claude in Jupyter AI
@@ -39,14 +37,15 @@ CBE.next or in JupyterLab, and follow the steps. The login is saved in your home
 directory, and JupyterLab picks it up from there. You can also use `claude` in a
 JupyterLab terminal any time, just like on the cluster.
 
-Chats are `.chat` files, which you save and name just like notebooks. Create a new
-chat from the Launcher, with **File > New > Chat**, or with `Ctrl+Shift+C`. It's then
-saved in the folder you have open in the file browser, right next to your project.
-The **+** in the chat sidebar always puts new chats in your home directory.
+Chats are `.chat` files, which you save and name just like notebooks.
 
-**For now:** Claude only answers in chats saved directly in your home directory.
-Chats in subfolders get stuck at "loading personas", because of an issue with
-OpenOnDemand. Until it's fixed, create your chats with the **+** in the chat sidebar.
+**For now:** Claude only answers in chats saved in the top folder of the file browser.
+That's the root directory you set when you started JupyterLab, or your home directory
+(`/users/<your user name>`) if you left it empty. Chats in subfolders get stuck at
+"loading personas", because of an issue with OpenOnDemand. Until it's fixed, create
+your chats with the **+** in the chat sidebar, which always saves them in the top
+folder. The Launcher, **File > New > Chat**, and `Ctrl+Shift+C` save new chats in the
+folder you have open in the file browser &mdash; make sure it is the top folder.
 
 A new chat opens in the main area, like a notebook. If you'd like it next to your
 notebook instead, drag its tab to the side, or right-click the tab and choose
@@ -130,6 +129,33 @@ import os, sys; os.environ["PATH"] = os.path.dirname(sys.executable) + ":" + os.
 
 If you use interactive widgets, install the same widget versions as the image (see
 [Widget versions](#widget-versions)).
+
+## Notebooks as `.py` files
+
+The image includes jupytext, so you can work with notebooks as plain `.py` files.
+That's handy with AI agents outside of this image: a script takes far fewer tokens than a
+notebook's JSON, so ask them for `.py` files in percent format (with `# %%` cells)
+and run those as notebooks.
+
+- To open a `.py` file as a notebook, right-click it in the file browser and choose
+  **Open With > Notebook**.
+- To keep a notebook and a `.py` copy in sync, open the notebook and run
+  **Pair Notebook with percent Script** from the command palette
+  (**View > Activate Command Palette**). JupyterLab then updates the `.py` file every
+  time you save.
+
+In the `.py` file, a `# %%` line starts each cell; without these lines, every block
+between blank lines becomes a cell. See
+[jupytext docs](https://jupytext.readthedocs.io/en/latest/formats-scripts.html) for examples.
+
+To run a `.py` file as a notebook, for example in a Slurm job:
+
+```bash
+apptainer exec gerlich-jupyterlab-<date>.sif jupytext --to ipynb --set-kernel gerlich --execute analysis.py
+```
+
+This writes `analysis.ipynb` with all the outputs, run with the "Python (gerlich)"
+kernel.
 
 ## Build and maintain the images
 
